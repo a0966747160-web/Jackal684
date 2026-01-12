@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的作品集｜首頁</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ✅背景球球動畫 -->
+  <div class="bg-balls" aria-hidden="true">
+    <span class="ball"></span><span class="ball"></span><span class="ball"></span>
+    <span class="ball"></span><span class="ball"></span><span class="ball"></span>
+    <span class="ball"></span><span class="ball"></span><span class="ball"></span>
+  </div>
+
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="index.html">個人介面</a>
+
+      <nav aria-label="主選單">
+        <ul>
+          <li><a href="index.html" aria-current="page">首頁</a></li>
+          <li><a href="works.html">作品</a></li>
+          <li><a href="about.html">關於我</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn" href="works.html">曠世巨作</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="split" aria-label="主視覺">
+      <!-- ✅尺規：左側整塊 -->
+      <div class="left ruler-target">
+        <h1 class="hero-title">關紹哲</h1>
+        <p class="hero-sub">Content Creator / Designer</p>
+
+        <dl class="info" aria-label="基本資訊">
+          <div class="row">
+            <dt>Phone</dt>
+            <dd>0966747160</dd>
+          </div>
+          <div class="row">
+            <dt>Email</dt>
+            <dd>a0966747160@email.com</dd>
+          </div>
+          <div class="row">
+            <dt>Address</dt>
+            <dd>Tainan, Taiwan</dd>
+          </div>
+        </dl>
+
+        <div class="links" aria-label="快速連結">
+          <a class="link" href="about.html">about</a>
+          <a class="link" href="works.html">portfolio</a>
+          <a class="link" href="about.html#contact">contact</a>
+        </div>
+
+        <div class="section">
+          <h2 class="h2">See full CV</h2>
+          <p class="lead">
+            我專注於「清楚的排版」與「舒服的閱讀」：用極簡留白、明確層級，
+            讓作品在電腦、平板、手機上都直覺好看。
+          </p>
+        </div>
+      </div>
+
+      <div class="right" aria-label="照片區">
+        <!-- ✅尺規：圖片框 -->
+        <div class="portrait ruler-target">
+          <img src="images/hero.jpg" alt="個人形象照或代表作品主視覺">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <p>© 2026 關紹哲</p>
+      <p class="footer-note">Illustration · Scene Design · Portfolio</p>
+    </div>
+
+    <div class="footer-right">
+      <a href="about.html">About</a>
+      <a href="works.html">Works</a>
+      <a href="mailto:yourname@email.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+
+  <!-- ✅尺規 JS（完整・慣性延遲版） -->
+  <script>
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.ruler-target').forEach(target => {
+
+      /* 建立尺規線 */
+      const h = document.createElement('span');
+      const v = document.createElement('span');
+      h.className = 'ruler-line horizontal';
+      v.className = 'ruler-line vertical';
+      target.appendChild(h);
+      target.appendChild(v);
+
+      /* 座標狀態 */
+      let targetX = 0, targetY = 0;   // 滑鼠位置
+      let currentX = 0, currentY = 0; // 線條位置
+
+      /* 顯示狀態 */
+      let visible = false;
+      let hideTimer = null;
+
+      /* 初始化在中心 */
+      const rect0 = target.getBoundingClientRect();
+      targetX = currentX = rect0.width / 2;
+      targetY = currentY = rect0.height / 2;
+
+      /* 動畫循環（慣性） */
+      function animate(){
+        const k = 0.14; // 慣性係數（越小越慢）
+        currentX += (targetX - currentX) * k;
+        currentY += (targetY - currentY) * k;
+
+        h.style.top  = `${currentY}px`;
+        v.style.left = `${currentX}px`;
+
+        const op = visible ? '1' : '0';
+        h.style.opacity = op;
+        v.style.opacity = op;
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      /* 滑鼠移動：顯示＋重設計時器 */
+      target.addEventListener('mousemove', e => {
+        const rect = target.getBoundingClientRect();
+        targetX = e.clientX - rect.left;
+        targetY = e.clientY - rect.top;
+
+        visible = true;
+
+        // 重新計時「停 2 秒消失」
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          visible = false;
+        }, 500);
+      });
+
+      /* 離開區域：直接消失 */
+      target.addEventListener('mouseleave', () => {
+        visible = false;
+        clearTimeout(hideTimer);
+      });
+
+    });
+  });
+</script>
+
+
+</body>
+</html>
